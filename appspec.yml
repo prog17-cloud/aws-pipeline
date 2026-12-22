@@ -1,0 +1,14 @@
+version: 0.0
+os: linux
+files:
+  - source: /index.html
+    destination: /opt/webapp
+  - source: /python.py
+    destination: /opt/webapp
+  - source: /scripts/start.sh
+    destination: /opt/webapp/scripts
+hooks:
+  ApplicationStart:
+    - location: scripts/start.sh
+      timeout: 120
+      runas: root
