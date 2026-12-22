@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Name</title>
+</head>
+<body>
+    <form id="userForm">
+        <label for="name">First name</label>
+        <input type="text" id="name" name="name" placeholder="Please enter your first name" required>
+
+        <label for="lastname">Last name</label>
+        <input type="text" id="lastname" name="lastname" placeholder="Please enter your last name" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h1 id="fullNameHeading"></h1>
+
+    <script>
+        document.getElementById("userForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                name: document.getElementById("name").value.trim(),
+                lastname: document.getElementById("lastname").value.trim(),
+            };
+
+            const response = await fetch("/api/user", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+
+            const data = await response.json();
+            document.getElementById("fullNameHeading").textContent = data.full_name || "";
+        });
+    </script>
+</body>
+</html>
